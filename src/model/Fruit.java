@@ -2,6 +2,8 @@ package model;
 
 public class Fruit extends Topping {
 
+    public static final double DRIED_FEE = 0.25;
+
     private int cups;
     private boolean isDry;
 
@@ -22,4 +24,18 @@ public class Fruit extends Topping {
 
     @Override
     public int getAmount() { return cups; }
+
+    @Override
+    public double totalPrice() {
+        double base = super.totalPrice();
+        if (isDry) {
+            return base + DRIED_FEE;
+        }
+        return base;
+    }
+
+    @Override
+    public String describe() {
+        return cups + " cups of " + (isDry ? "dried " : "fresh ") + getName();
+    }
 }

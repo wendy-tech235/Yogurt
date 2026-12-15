@@ -3,12 +3,10 @@ public class Flavor {
 
     private String name;
     private double pricePerOz;
-    private boolean fruit;
 
-    public Flavor(String name, double pricePerOz, boolean fruit) {
+    public Flavor(String name, double pricePerOz) {
         this.name = name;
         this.pricePerOz = pricePerOz;
-        this.fruit = fruit;
     }
 
     public String getName() { return name; }
@@ -17,16 +15,12 @@ public class Flavor {
     public double getPricePerOz() { return pricePerOz; }
     public void setPricePerOz(double pricePerOz) { this.pricePerOz = pricePerOz; }
 
-    public boolean isFruit() { return fruit; }
-    public void setFruit(boolean fruit) { this.fruit = fruit; }
-
     public double priceFor(int ounces) {
         return pricePerOz * ounces;
     }
 
     @Override
     public String toString() {
-        return name + " $" + String.format("%.2f", pricePerOz) + "/oz"
-                + (fruit ? " (fruit flavor)" : "");
+        return name + " $" + String.format("%.2f", pricePerOz) + "/oz";
     }
 }

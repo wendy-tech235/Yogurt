@@ -20,23 +20,22 @@ public class Topping {
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
+    //overrided classes
+    public String getUnit() { return "units"; }
 
-    public String getUnit() {
-        return "units";
-    }
+    public int getAmount() { return 1; }
 
-    public int getAmount() {
-        return 1;
-    }
-
-    /* Returns the price of this topping: unit price times amount. */
+    //returns the price of this topping and unit price times amount as default
     public double totalPrice() {
         return price * getAmount();
+    }
+    
+    public String describe() {
+        return getAmount() + " " + getUnit() + " of " + name;
     }
 
     @Override
     public String toString() {
-        // always show the plural unit word, e.g. "cups"
         return name + " $" + String.format("%.2f", price) + "/" + getUnit();
     }
 }

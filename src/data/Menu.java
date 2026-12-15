@@ -7,7 +7,8 @@ import model.Fruit;
 import model.Size;
 
 public class Menu {
-
+    //FLAVOR, FRUIT, CANDY, and DRIZZLE are categories
+    //EX: FLAVOR has 5 
     private static final String[][] MENU_TABLE = {
         {"FLAVOR",       "Vanilla",             "0.75", "oz",     "vanilla"},
         {"FLAVOR",       "Chocolate",           "1.00", "oz",     "chocolate"},
@@ -25,42 +26,82 @@ public class Menu {
         {"DRIZZLE",      "Caramel sauce",       "0.03", "lines",  "caramel_sauce"},
         {"DRIZZLE",      "Fruit punch drizzle", "0.05", "lines",  "fruit_punch"},
     };
+
+    //Last num is max toppings
     public static final Size[] SIZES = {
-        new Size("Small", 10, "cup"),
-        new Size("Medium", 20, "cup"),
-        new Size("Large", 30, "cup"),
+        new Size("Small", 10, 2),
+        new Size("Medium", 20, 3),
+        new Size("Large", 30, 5),
     };
 
     public static final Flavor[] FLAVORS = buildFlavors();
-
-    private static Flavor[] buildFlavors() {
-        int count = 0;
-        for (String[] row : MENU_TABLE) {
-            if (row[0].equals("FLAVOR")) {
-                count++;
-            }
-        }
-        Flavor[] flavors = new Flavor[count];
-        int i = 0;
-        for (String[] row : MENU_TABLE) {
-            String category = row[0];
-            if (category.equals("FLAVOR")) {
-                String name = row[1];
-                double pricePerOz = Double.parseDouble(row[2]);
-                boolean fruit = category.equals("FRUIT_FLAVOR");
-                flavors[i] = new Flavor(name, pricePerOz, fruit);
-                i++;
-            }
-        }
-        return flavors;
-    }
-
     public static final Fruit[] FRUITS = buildFruits();
     public static final Candy[] CANDIES = buildCandies();
     public static final Drizzle[] DRIZZLES = buildDrizzles();
 
+    private static int countCategory(String category) {
+        int count = 0;
+        for (String[] row : MENU_TABLE) {
+            if (row[0].equals(category)) {
+                count++;
+            }
+        }
+        return count; 
+    }
+
+    private static Flavor[] buildFlavors() {
+        Flavor[] flavors = new Flavor[countCategory("FLAVOR")];
+        int i = 0;
+        for (String[] row : MENU_TABLE) {
+            if (row[0].equals("FLAVOR")) {
+                String name = row[1];
+                double pricePerOz = Double.parseDouble(row[2]);
+                flavors[i] = new Flavor(name, pricePerOz);
+                i++;
+            }
+        }
+        sortByName(flavors);
+        return flavors;
+    }
+
+    //insertion sort
+    private static void sortByName(Flavor[] flavors) {
+        for (int i = 1; i < flavors.length; i++) {
+            Flavor current = flavors[i];
+            int j = i - 1;
+            while (j >= 0 && flavors[j].getName().compareToIgnoreCase(current.getName()) > 0) {
+                flavors[j + 1] = flavors[j];
+                j--;
+            }
+            flavors[j + 1] = current;
+        }
+    }
+
+    // binary search
+    public static Flavor findFlavor(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return null;
+        }
+        return binarySearch(name.trim(), 0, FLAVORS.length - 1);
+    }
+
+    private static Flavor binarySearch(String name, int low, int high) {
+        if (low > high) {
+            return null;
+        }
+        int mid = (low + high) / 2;
+        int result = name.compareToIgnoreCase(FLAVORS[mid].getName());
+        if (result == 0) {
+            return FLAVORS[mid];
+        } else if (result < 0) {
+            return binarySearch(name, low, mid - 1);
+        } else {
+            return binarySearch(name, mid + 1, high);
+        }
+    }
+
     private static Fruit[] buildFruits() {
-        Fruit[] fruits = new Fruit[3];
+        Fruit[] fruits = new Fruit[countCategory("FRUIT")];
         int i = 0;
         for (int r = 0; r < MENU_TABLE.length; r++) {
             String[] row = MENU_TABLE[r];
@@ -73,7 +114,7 @@ public class Menu {
     }
 
     private static Candy[] buildCandies() {
-        Candy[] candies = new Candy[3];
+        Candy[] candies = new Candy[countCategory("CANDY")];
         int i = 0;
         for (int r = 0; r < MENU_TABLE.length; r++) {
             String[] row = MENU_TABLE[r];
@@ -86,7 +127,7 @@ public class Menu {
     }
 
     private static Drizzle[] buildDrizzles() {
-        Drizzle[] drizzles = new Drizzle[4];
+        Drizzle[] drizzles = new Drizzle[countCategory("DRIZZLE")];
         int i = 0;
         for (int r = 0; r < MENU_TABLE.length; r++) {
             String[] row = MENU_TABLE[r];
@@ -98,4 +139,23 @@ public class Menu {
         return drizzles;
     }
 
+    public static void printFullMenu() {
+        String[] headers = {"Category", "Item", "Price", "Per"};
+        for (int c = 0; c < headers.length; c++) {
+            System.out.print(String.format("%-22s", headers[c]));
+        }
+        System.out.println();
+        for (int r = 0; r < MENU_TABLE.length; r++) {
+            for (int c = 0; c < headers.length; c++) {
+                String cell = MENU_TABLE[r][c];
+                if (c == 2) {
+                    cell = "$" + cell;
+                }
+                // - means align to the left, the total length is 22 spaces 
+                System.out.print(String.format("%-22s", cell));
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
 }
