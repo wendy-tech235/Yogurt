@@ -2,7 +2,6 @@ package model;
 
 import java.util.ArrayList;
 
-//TODO: add comments to every function
 //allows several yogurts to be added
 public class ShoppingCart {
 
