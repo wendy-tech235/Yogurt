@@ -11,7 +11,7 @@ import model.Topping;
 import model.Yogurt;
 
 public class App {
-    private Scanner input = new Scanner(System.in);
+    private Scanner scanner = new Scanner(System.in);
     private ShoppingCart cart = new ShoppingCart();
 
     //starting prompt 
@@ -64,7 +64,7 @@ public class App {
     private int readNumber(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt + " (" + min + "-" + max + "): ");
-            String line = input.nextLine().trim();
+            String line = scanner.nextLine().trim();
             try {
                 int number = Integer.parseInt(line); 
                 if (number >= min && number <= max) {
@@ -82,7 +82,7 @@ public class App {
     private boolean readYesNo(String prompt) {
         while (true) {
             System.out.print(prompt + " (y/n): ");
-            String line = input.nextLine().trim();
+            String line = scanner.nextLine().trim();
             if (line.length() > 0) {
                 char answer = Character.toLowerCase(line.charAt(0));
                 if (answer == 'y') {
@@ -119,7 +119,7 @@ public class App {
 
         while (true) {
             System.out.print("Enter 1-" + Menu.FLAVORS.length + " or type a flavor name: ");
-            String line = input.nextLine().trim();
+            String line = scanner.nextLine().trim();
             Flavor picked = null;
             try {
                 int choice = Integer.parseInt(line);
@@ -299,7 +299,7 @@ public class App {
             return;
         }
         System.out.print("Enter coupon code: ");
-        String code = input.nextLine();
+        String code = scanner.nextLine();
         if (cart.applyCoupon(code)) {
             System.out.println("Coupon applied!\n");
         } else {
