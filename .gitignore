@@ -1,0 +1,5 @@
+# Compiled Java classes
+*.class
+
+# Java archives
+*.jar

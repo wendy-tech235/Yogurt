@@ -1,1 +1,2 @@
-prompts: 
+prompts: add a ignore file to ignore .class .jar files
+create an ignore file so that during committing there will be no need to commit so many files

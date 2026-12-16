@@ -65,7 +65,7 @@ public class App {
 
     //function that checks if the user is able to enter a number, by check if its between min and max
     //reprompts it if its not a valid number, or if its even a number at all
-    private int readNumber(String prompt, int min, int max) {
+    int readNumber(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt + " (" + min + "-" + max + "): ");
             String line = getInput();
