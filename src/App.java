@@ -20,6 +20,10 @@ public class App {
         System.out.println();
     }
 
+    public String getInput(){
+        return scanner.nextLine().trim();
+    }
+
     //lets the user choose an option from the main menu
     public void run() {
         welcome();
@@ -64,7 +68,7 @@ public class App {
     private int readNumber(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt + " (" + min + "-" + max + "): ");
-            String line = scanner.nextLine().trim();
+            String line = getInput();
             try {
                 int number = Integer.parseInt(line); 
                 if (number >= min && number <= max) {
@@ -82,7 +86,7 @@ public class App {
     private boolean readYesNo(String prompt) {
         while (true) {
             System.out.print(prompt + " (y/n): ");
-            String line = scanner.nextLine().trim();
+            String line = getInput();
             if (line.length() > 0) {
                 char answer = Character.toLowerCase(line.charAt(0));
                 if (answer == 'y') {
@@ -119,7 +123,7 @@ public class App {
 
         while (true) {
             System.out.print("Enter 1-" + Menu.FLAVORS.length + " or type a flavor name: ");
-            String line = scanner.nextLine().trim();
+            String line = getInput();
             Flavor picked = null;
             try {
                 int choice = Integer.parseInt(line);
@@ -299,7 +303,7 @@ public class App {
             return;
         }
         System.out.print("Enter coupon code: ");
-        String code = scanner.nextLine();
+        String code = getInput();
         if (cart.applyCoupon(code)) {
             System.out.println("Coupon applied!\n");
         } else {
